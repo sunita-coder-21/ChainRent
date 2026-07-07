@@ -2,7 +2,7 @@
 
 Secure Rental Agreements. Trustless Deposits.
 
-🌐 **Live Demo:** [https://chainrent.vercel.app/](https://chainrent.vercel.app/)  
+🌐 **Live Demo:** [https://chainrent.vercel.app/](https://chainrent.vercel.app/)
 🎥 **Demo Video:** [https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view](https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view)  
 💻 **GitHub Repository:** [https://github.com/sunita-coder-21/ChainRent](https://github.com/sunita-coder-21/ChainRent)  
 
@@ -207,34 +207,42 @@ When a tenant executes `lock_deposit` on the UI:
 ## 📸 Section 10 — Screenshots
 
 ### Landing Page
-![Landing Page](https://github.com/user-attachments/assets/908b333f-8ec2-4953-9f4a-2b65f84c1c14)
+
+<img width="1905" height="976" alt="image" src="https://github.com/user-attachments/assets/239141b8-b078-49b1-877d-510d91c678b9" />
 
 ### Dashboard Overview
-![Dashboard](https://github.com/user-attachments/assets/acadc539-492d-4e05-93ed-324bd7a350a0)
+
+<img width="1902" height="978" alt="image" src="https://github.com/user-attachments/assets/e81b3d72-1907-4757-b1de-4068d6bb6a59" />
 
 ### Wallet Connected & Balance Display
-<img width="1898" height="975" alt="image" src="https://github.com/user-attachments/assets/2d581371-1670-4a43-b228-3988c994c496" />
+
+<img width="1901" height="980" alt="image" src="https://github.com/user-attachments/assets/3c2aafa2-d8b8-45a7-9f0c-297b236e7922" />
 
 ### Successful Transaction Confirmation
-<img width="1905" height="980" alt="image" src="https://github.com/user-attachments/assets/812ab7fa-5d7e-40b3-80c5-a09c1e2fa8d4" />
+
+<img width="1896" height="981" alt="image" src="https://github.com/user-attachments/assets/e08b52c4-40f3-4501-9b8a-b39309243db1" />
+
 
 ### Lease Management Interface
-![Lease Management](https://github.com/user-attachments/assets/37f2fb26-eb38-4e48-9a6c-02f95f765e4e)
+
+<img width="1900" height="975" alt="image" src="https://github.com/user-attachments/assets/fddc790b-7fb1-414e-b0be-e93025b98962" />
 
 ### Escrow Vault Status
-![Escrow System](https://github.com/user-attachments/assets/9e2695e0-544c-4d0f-a917-55dcdbca0719)
+
+<img width="1905" height="979" alt="image" src="https://github.com/user-attachments/assets/6717fd3c-2cf2-49b5-9900-3f1435f49201" />
 
 ### Mobile Responsive UI layout
-![Mobile UI](https://github.com/user-attachments/assets/74c10272-653d-43cb-b1de-f2123343d2bd)
+
+<img width="495" height="870" alt="image" src="https://github.com/user-attachments/assets/ece61f4b-72a7-4cb7-ac4a-3459a9952019" />
+
 
 ### CI/CD Build Pipeline Verification
-<img width="1901" height="977" alt="image" src="https://github.com/user-attachments/assets/943bb31a-e218-44ff-9288-3d2cdd28c4bf" />
+
+<img width="1903" height="978" alt="image" src="https://github.com/user-attachments/assets/61fe40a7-7d07-4c79-b616-608852794736" />
 
 ### Analytics Dashboard & Community Growth Page
-*![Analytics Dashboard](public/screenshots/wallet_connected.png)* *(Interactive analytics with telemetry streaming)*
 
-### User Feedback Dashboard
-*![User Feedback Dashboard](public/screenshots/contract_interaction.png)* *(Review details and stars ranking metrics)*
+<img width="1806" height="869" alt="image" src="https://github.com/user-attachments/assets/580990cd-af5a-4657-b618-27a47a87846a" />
 
 ### Smart Contract Test Output (3+ Passing Tests)
 ![Test Output](public/screenshots/test_results.png)
