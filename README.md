@@ -213,10 +213,10 @@ When a tenant executes `lock_deposit` on the UI:
 ![Dashboard](https://github.com/user-attachments/assets/acadc539-492d-4e05-93ed-324bd7a350a0)
 
 ### Wallet Connected & Balance Display
-![Wallet Connected](https://github.com/user-attachments/assets/2d581371-1670-4a43-b228-3988c994c496)
+<img width="1898" height="975" alt="image" src="https://github.com/user-attachments/assets/2d581371-1670-4a43-b228-3988c994c496" />
 
 ### Successful Transaction Confirmation
-![Successful Contract Interaction](https://github.com/user-attachments/assets/812ab7fa-5d7e-40b3-80c5-a09c1e2fa8d4)
+<img width="1905" height="980" alt="image" src="https://github.com/user-attachments/assets/812ab7fa-5d7e-40b3-80c5-a09c1e2fa8d4" />
 
 ### Lease Management Interface
 ![Lease Management](https://github.com/user-attachments/assets/37f2fb26-eb38-4e48-9a6c-02f95f765e4e)
@@ -228,7 +228,7 @@ When a tenant executes `lock_deposit` on the UI:
 ![Mobile UI](https://github.com/user-attachments/assets/74c10272-653d-43cb-b1de-f2123343d2bd)
 
 ### CI/CD Build Pipeline Verification
-![CI/CD Pipeline](https://github.com/user-attachments/assets/943bb31a-e218-44ff-9288-3d2cdd28c4bf)
+<img width="1901" height="977" alt="image" src="https://github.com/user-attachments/assets/943bb31a-e218-44ff-9288-3d2cdd28c4bf" />
 
 ### Analytics Dashboard & Community Growth Page
 *![Analytics Dashboard](public/screenshots/wallet_connected.png)* *(Interactive analytics with telemetry streaming)*
