@@ -2,7 +2,7 @@
 
 Secure Rental Agreements. Trustless Deposits.
 
-🌐 **Live Demo:** [https://chainrent.vercel.app/](https://chainrent.vercel.app/)
+🌐 **Live Demo:** [https://chainrent.netlify.app/](https://chainrent.netlify.app/)
 🎥 **Demo Video:** [https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view](https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view)  
 💻 **GitHub Repository:** [https://github.com/sunita-coder-21/ChainRent](https://github.com/sunita-coder-21/ChainRent)  
 
@@ -385,7 +385,7 @@ npm run build
 
 ## 🔗 Section 18 — Links
 
-*   **Live Web App:** [https://chainrent.vercel.app/](https://chainrent.vercel.app/)
+*   **Live Web App:** [https://chainrent.netlify.app/](https://chainrent.netlify.app/)
 *   **Pitch Demo Video:** [https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view](https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view)
 *   **GitHub Code Repository:** [https://github.com/sunita-coder-21/ChainRent](https://github.com/sunita-coder-21/ChainRent)
 *   **Google Feedback Form:** [https://forms.gle/wEPMarFcgL9jaUNY9](https://forms.gle/wEPMarFcgL9jaUNY9)
