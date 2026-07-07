@@ -285,8 +285,8 @@ To validate production readiness, ChainRent underwent real-user testing. The onb
 *   **Wallet Connections & Faucet Funding:** 100% Success Rate
 
 ### Validation Sources
-*   📋 **Submit Feedback Form:** [Google Form Link](https://forms.gle/QKLFPYWmtqwLbsvx6)
-*   📊 **View Live Responses:** [Google Sheet Link](https://docs.google.com/spreadsheets/d/1QDojxeyd8cmiOVQclI6pm1reO2n1zT1mH7ynNWsbmZU/edit?usp=sharing)
+*   📋 **Submit Feedback Form:** [Google Form Link](https://forms.gle/wEPMarFcgL9jaUNY9)
+*   📊 **View Live Responses:** [Google Sheet Link](https://docs.google.com/spreadsheets/d/1IJTFmp7vFV3BszmzyUKfAwTAe-G9KLJmIeJMGpPoFcQ/edit?usp=sharing)
 
 ---
 
@@ -380,9 +380,9 @@ npm run build
 *   **Live Web App:** [https://chainrent.vercel.app/](https://chainrent.vercel.app/)
 *   **Pitch Demo Video:** [https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view](https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view)
 *   **GitHub Code Repository:** [https://github.com/sunita-coder-21/ChainRent](https://github.com/sunita-coder-21/ChainRent)
-*   **Google Feedback Form:** [https://forms.gle/QKLFPYWmtqwLbsvx6](https://forms.gle/QKLFPYWmtqwLbsvx6)
-*   **Google Sheets Testing Sheet:** [https://docs.google.com/spreadsheets/d/1QDojxeyd8cmiOVQclI6pm1reO2n1zT1mH7ynNWsbmZU/edit?usp=sharing](https://docs.google.com/spreadsheets/d/1QDojxeyd8cmiOVQclI6pm1reO2n1zT1mH7ynNWsbmZU/edit?usp=sharing)
-*   **Project Pitch Deck:** [View Pitch Deck PDF](https://github.com/sunita-coder-21/ChainRent/blob/main/ARCHITECTURE.md)
+*   **Google Feedback Form:** [https://forms.gle/wEPMarFcgL9jaUNY9](https://forms.gle/wEPMarFcgL9jaUNY9)
+*   **Google Sheets Testing Sheet:** [https://docs.google.com/spreadsheets/d/1IJTFmp7vFV3BszmzyUKfAwTAe-G9KLJmIeJMGpPoFcQ/edit?usp=sharing](https://docs.google.com/spreadsheets/d/1IJTFmp7vFV3BszmzyUKfAwTAe-G9KLJmIeJMGpPoFcQ/edit?usp=sharing)
+*   **Project Pitch Deck:** [View Pitch Deck Presentation](https://drive.google.com/file/d/13S5nXpNoglFn5nMWjdeSvYqJoeFl3Ylv/view?usp=sharing)
 
 ---
 
