@@ -1,14 +1,16 @@
 # ChainRent
 
-Secure Rental Agreements. Trustless Deposits.
+## Secure Rental Agreements. Trustless Deposits.
 
-🌐 **Live Demo:** [https://chainrent.netlify.app/](https://chainrent.netlify.app/)
-🎥 **Demo Video:** [https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view](https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view)  
-💻 **GitHub Repository:** [https://github.com/sunita-coder-21/ChainRent](https://github.com/sunita-coder-21/ChainRent)  
+ **Live Demo:** [https://chainrent.netlify.app/](https://chainrent.netlify.app/)
+ 
+ **Demo Video:** [https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view](https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view)  
+ 
+ **GitHub Repository:** [https://github.com/sunita-coder-21/ChainRent](https://github.com/sunita-coder-21/ChainRent)  
 
 ---
 
-## 📖 Table of Contents
+##  Table of Contents
 1. [Problem Statement](#-section-1--problem-statement)
 2. [Solution](#-section-2--solution)
 3. [Key Features](#-section-3--key-features)
@@ -30,7 +32,7 @@ Secure Rental Agreements. Trustless Deposits.
 
 ---
 
-## 🔍 Section 1 — Problem Statement
+##  Section 1 — Problem Statement
 
 Traditional long-term and short-term residential rental agreements suffer from deep structural inefficiencies, lack of mutual trust, and high administrative overhead:
 
@@ -42,7 +44,7 @@ Traditional long-term and short-term residential rental agreements suffer from d
 
 ---
 
-## 💡 Section 2 — Solution
+##  Section 2 — Solution
 
 ChainRent transforms the rental management ecosystem by shifting the trust layer from private intermediaries to the **Stellar Blockchain** using **Soroban Smart Contracts**:
 
@@ -53,30 +55,30 @@ ChainRent transforms the rental management ecosystem by shifting the trust layer
 
 ---
 
-## ✨ Section 3 — Key Features
+##  Section 3 — Key Features
 
 ChainRent's progressive feature roadmap is structured to fulfill every compliance phase of the Stellar Developer Program:
 
-### 🥉 Level 1 Features (Basic Wallet & Balances)
+###  Level 1 Features (Basic Wallet & Balances)
 *   **Freighter Wallet Connection:** Seamless connection to the Freighter browser extension.
 *   **Account Authentication:** Secure wallet address login and session persistence.
 *   **Stellar Balance Display:** Real-time query and display of native XLB/XLM account balances.
 *   **Testnet Transactions:** Instant linkage to the Stellar Testnet for demo operations.
 
-### 🥈 Level 2 Features (Basic Smart Contracts)
+###  Level 2 Features (Basic Smart Contracts)
 *   **Smart Contract Execution:** Interactive front-end calling deployed Soroban contracts.
 *   **Contract State Retrieval:** Fetching active properties and lease conditions.
 *   **Transaction Status Tracking:** Visual loaders and real-time processing indicators for ledger transactions.
 *   **Stellar Expert Linkage:** Every execution links directly to its on-chain explorer transaction receipt.
 
-### 🥇 Level 3 Features (Advanced Architecture & CI/CD)
+###  Level 3 Features (Advanced Architecture & CI/CD)
 *   **Multi-Contract Orchestration:** Native inter-contract communication (Lease calls Escrow and Reputation contracts).
 *   **On-Chain Event Streaming:** Real-time UI updates powered by Stellar Ledger Event listeners.
 *   **Comprehensive Testing:** 3+ passing Rust smart contract unit tests and frontend validation suites.
 *   **Automated CI/CD:** GitHub Actions pipeline validating build compilation and testing on commit.
 *   **Mobile-First Responsive UI:** Premium styling adapts perfectly to desktop, tablet, and mobile layouts.
 
-### 🚀 Level 4 Features (Telemetry & User Validation)
+###  Level 4 Features (Telemetry & User Validation)
 *   **Actionable Empty States:** Direct paths to "Connect Wallet", "Add Property", or "Create Lease" with clear CTAs.
 *   **Interactive User Onboarding:** Dynamic 6-step progress checklist to guide new users to full activation.
 *   **Telemetry Logs & Console:** Interactive telemetry terminal streaming wallet and contract operations.
@@ -84,7 +86,7 @@ ChainRent's progressive feature roadmap is structured to fulfill every complianc
 *   **Feedback Collection Portal:** rating picker (1-5 stars) and review form for tenants and landlords.
 *   **Evidence Hub:** Live audit logs verified by actual testers with Google Forms/Sheets feedback integration.
 
-### 🏆 Level 5 Features (Product Growth & Real Analytics)
+###  Level 5 Features (Product Growth & Real Analytics)
 *   **Traction Trend Cards:** Advanced KPIs showing growth trends (e.g. Month-over-Month transaction volume, active contracts).
 *   **Interactive SVG Growth Charts:** Custom data visualization tracking month-on-month active wallets and locked escrow values.
 *   **Visual Product Roadmap:** Highlighted feature release logs with statuses (Completed, In Progress, Future).
@@ -93,7 +95,7 @@ ChainRent's progressive feature roadmap is structured to fulfill every complianc
 
 ---
 
-## 🛠️ Section 4 — Tech Stack
+##  Section 4 — Tech Stack
 
 *   **Frontend:** React 19, TypeScript, TailwindCSS, Vite, Framer Motion, Lucide Icons
 *   **Blockchain:** Stellar SDK, Freighter Wallet API, Horizon Horizon API
@@ -103,7 +105,7 @@ ChainRent's progressive feature roadmap is structured to fulfill every complianc
 
 ---
 
-## 📐 Section 5 — Architecture
+##  Section 5 — Architecture
 
 The following diagram illustrates how components interact, highlighting the **Inter-Contract Communication** flow implemented on-chain:
 
@@ -127,7 +129,7 @@ flowchart TD
 
 ---
 
-## 🔄 Section 6 — User Flow
+##  Section 6 — User Flow
 
 Below is the step-by-step operational lifecycle of a rental agreement on ChainRent:
 
@@ -145,7 +147,7 @@ stateDiagram-v2
 
 ---
 
-## 📝 Section 7 — Smart Contracts
+##  Section 7 — Smart Contracts
 
 ChainRent features a modular system of 3 smart contracts written in **Rust**:
 
@@ -174,7 +176,7 @@ ChainRent features a modular system of 3 smart contracts written in **Rust**:
 
 ---
 
-## 🚀 Section 8 — Contract Deployment
+##  Section 8 — Contract Deployment
 
 All contracts are compiled, optimized, and deployed to the **Stellar Testnet**:
 
@@ -187,7 +189,7 @@ All contracts are compiled, optimized, and deployed to the **Stellar Testnet**:
 
 ---
 
-## 📑 Section 9 — Contract Interaction Proof
+##  Section 9 — Contract Interaction Proof
 
 ### On-Chain Transaction Hash
 `be4425c1c8cd263d23495054c3105de3484b23b9c2a593b7948a8937928c2aee`
@@ -204,7 +206,7 @@ When a tenant executes `lock_deposit` on the UI:
 
 ---
 
-## 📸 Section 10 — Screenshots
+##  Section 10 — Screenshots
 
 ### Landing Page
 
@@ -249,7 +251,7 @@ When a tenant executes `lock_deposit` on the UI:
 
 ---
 
-## 🧪 Section 11 — Testing
+##  Section 11 — Testing
 
 ### Smart Contract Tests (Rust/Cargo)
 ChainRent incorporates comprehensive Unit Tests validating basic and complex edge cases including refund behaviors, deposit calculations, and reputation boundaries.
@@ -269,7 +271,7 @@ npm run test
 
 ---
 
-## 🔄 Section 12 — CI/CD
+##  Section 12 — CI/CD
 
 ChainRent integrates an automated **GitHub Actions** CI/CD pipeline ensuring absolute code quality on every pull request and push:
 
@@ -282,7 +284,7 @@ ChainRent integrates an automated **GitHub Actions** CI/CD pipeline ensuring abs
 
 ---
 
-## 👥 Section 13 — Level 4 Community Validation
+##  Section 13 — Level 4 Community Validation
 
 To validate production readiness, ChainRent underwent real-user testing. The onboarding campaign invited 10+ testers to interact with smart contracts on the Stellar Testnet.
 
@@ -293,12 +295,12 @@ To validate production readiness, ChainRent underwent real-user testing. The onb
 *   **Wallet Connections & Faucet Funding:** 100% Success Rate
 
 ### Validation Sources
-*   📋 **Submit Feedback Form:** [Google Form Link](https://forms.gle/wEPMarFcgL9jaUNY9)
-*   📊 **View Live Responses:** [Google Sheet Link](https://docs.google.com/spreadsheets/d/1IJTFmp7vFV3BszmzyUKfAwTAe-G9KLJmIeJMGpPoFcQ/edit?usp=sharing)
+*   **Submit Feedback Form:** [Google Form Link](https://forms.gle/wEPMarFcgL9jaUNY9)
+*   **View Live Responses:** [Google Sheet Link](https://docs.google.com/spreadsheets/d/1IJTFmp7vFV3BszmzyUKfAwTAe-G9KLJmIeJMGpPoFcQ/edit?usp=sharing)
 
 ---
 
-## 📈 Section 14 — Level 5 Product Growth
+##  Section 14 — Level 5 Product Growth
 
 Our telemetry dashboards monitor wallet actions, showing consistent month-on-month growth:
 
@@ -319,7 +321,7 @@ We actively resolved user feedback with granular, meaningful commits:
 
 ---
 
-## 🗺️ Section 15 — Product Roadmap
+##  Section 15 — Product Roadmap
 
 ```mermaid
 gantt
@@ -341,7 +343,7 @@ gantt
 
 ---
 
-## 💻 Section 16 — Section 16 — Local Setup
+##  Section 16 — Section 16 — Local Setup
 
 Follow these commands to deploy ChainRent locally:
 
@@ -368,7 +370,7 @@ npm run build
 
 ---
 
-## 📊 Section 17 — Stellar Compliance Matrix
+##  Section 17 — Stellar Compliance Matrix
 
 | Requirement | Implemented Feature | Compliance Status |
 | :--- | :--- | :---: |
@@ -383,7 +385,7 @@ npm run build
 
 ---
 
-## 🔗 Section 18 — Links
+##  Section 18 — Links
 
 *   **Live Web App:** [https://chainrent.netlify.app/](https://chainrent.netlify.app/)
 *   **Pitch Demo Video:** [https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view](https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view)
@@ -394,7 +396,7 @@ npm run build
 
 ---
 
-## 🏁 Section 19 — Closing
+##  Section 19 — Closing
 
 **Built on Stellar & Soroban.**
 
