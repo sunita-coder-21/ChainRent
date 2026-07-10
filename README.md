@@ -24,11 +24,10 @@
 11. [Testing](#-section-11--testing)
 12. [CI/CD](#-section-12--cicd)
 13. [Level 4 Community Validation](#-section-13--level-4-community-validation)
-14. [Level 5 Product Growth](#-section-14--level-5-product-growth)
-15. [Product Roadmap](#-section-15--product-roadmap)
-16. [Local Setup](#-section-16--local-setup)
-17. [Stellar Compliance Matrix](#-section-17--stellar-compliance-matrix)
-18. [Quick Links Summary](#-section-18--links)
+14. [Product Roadmap](#-section-15--product-roadmap)
+15. [Local Setup](#-section-16--local-setup)
+16. [Stellar Compliance Matrix](#-section-17--stellar-compliance-matrix)
+17. [Quick Links Summary](#-section-18--links)
 
 ---
 
@@ -300,28 +299,7 @@ To validate production readiness, ChainRent underwent real-user testing. The onb
 
 ---
 
-##  Section 14 — Level 5 Product Growth
-
-Our telemetry dashboards monitor wallet actions, showing consistent month-on-month growth:
-
-### Traction Metrics
-*   **Total Registered Users:** 35+ Active Wallets
-*   **On-Chain Transactions:** 110+ Ledger Invocations
-*   **Total Deposit Value Locked:** 4,500+ XLM Equivalent
-
-### User Feedback Iteration Summary
-We actively resolved user feedback with granular, meaningful commits:
-
-| User Feedback | Resolution / Improvement | Commit Link |
-| :--- | :--- | :--- |
-| "It's hard to tell if my escrow contract is actually verified on the Stellar Testnet." | Created an interactive verification dashboard with explorer links. | [`0a560c6`](https://github.com/sunita-coder-21/ChainRent/commit/0a560c6) |
-| "There is no way to see historical transactions inside the app." | Added a dedicated TransactionsPage showing ledger history. | [`181eea9`](https://github.com/sunita-coder-21/ChainRent/commit/181eea9) |
-| "I want to see the platform's overall growth trends and activity log." | Created a community growth dashboard with SVG charts and real-time activity stream. | [`f958c49`](https://github.com/sunita-coder-21/ChainRent/commit/f958c49) |
-| "I would like to track lease compliance scores between landlords and tenants." | Implemented a reputation scoring system and details page. | [`df2ad0e`](https://github.com/sunita-coder-21/ChainRent/commit/df2ad0e) |
-
----
-
-##  Section 15 — Product Roadmap
+##  Section 14 — Product Roadmap
 
 ```mermaid
 gantt
@@ -343,7 +321,7 @@ gantt
 
 ---
 
-##  Section 16 — Section 16 — Local Setup
+##  Section 15 — Section 16 — Local Setup
 
 Follow these commands to deploy ChainRent locally:
 
@@ -370,7 +348,7 @@ npm run build
 
 ---
 
-##  Section 17 — Stellar Compliance Matrix
+##  Section 16 — Stellar Compliance Matrix
 
 | Requirement | Implemented Feature | Compliance Status |
 | :--- | :--- | :---: |
