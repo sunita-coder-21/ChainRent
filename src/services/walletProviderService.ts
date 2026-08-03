@@ -3,6 +3,10 @@ import { xBullWalletConnect } from '@creit.tech/xbull-wallet-connect';
 import { NetworkService } from './networkService';
 
 export const WalletProviderService = {
+  /**
+   * Checks if the Freighter wallet browser extension is active and installed.
+   * Leverages the official @stellar/freighter-api check package.
+   */
   async isFreighterInstalled(): Promise<boolean> {
     try {
       const status = await isConnected();
@@ -12,6 +16,9 @@ export const WalletProviderService = {
     }
   },
 
+  /**
+   * Checks if the xBull wallet browser extension or webview SDK is available on the window object.
+   */
   async isXBullInstalled(): Promise<boolean> {
     return typeof (window as any).xBullSDK !== 'undefined' || typeof (window as any).xBullWebView !== 'undefined';
   },
