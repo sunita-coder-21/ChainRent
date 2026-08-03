@@ -26,7 +26,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const showToast = useCallback((title: string, type: ToastType, description?: string) => {
-    const id = `toast_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    const id = `toast_${Date.now()}_${Math.random().toString(36).substring(2, 11)}`;
     setToasts((prev) => [...prev, { id, title, description, type }]);
     
     // Auto dismiss
