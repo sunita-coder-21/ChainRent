@@ -37,11 +37,15 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
   };
 
   const addNotification = (title: string, description: string, type: Notification['type']) => {
+    if (!title.trim() || !description.trim()) {
+      console.warn('Skipped adding empty notification.');
+      return;
+    }
     const list = getFromStorage<Notification[]>(KEYS.NOTIFICATIONS) || [];
     const newNotif: Notification = {
       id: `notif_${Date.now()}`,
-      title,
-      description,
+      title: title.trim(),
+      description: description.trim(),
       time: 'Just now',
       read: false,
       type
