@@ -12,3 +12,18 @@ This document provides verification proof for the smart contracts deployed on th
 
 ## Verification Details
 All contracts are compiled using the latest stable Soroban SDK and deployed to the public test network (`testnet`). Transactions were signed using Freighter / xBull wallet providers.
+
+## Compilation and Build Instructions
+
+To build the Soroban smart contracts locally:
+
+```bash
+# Navigate to the contracts directory
+cd contracts
+
+# Build release artifacts
+cargo update
+soroban contract build
+```
+
+This generates the `.wasm` bytecode files in the `target/wasm32-unknown-unknown/release/` directory ready for deployment.
