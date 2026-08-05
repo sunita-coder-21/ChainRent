@@ -16,10 +16,11 @@ export const truncateAddress = (address: string | null | undefined, chars = 4): 
 /**
  * Formats a number of XLM into a standardized currency display with commas
  * @param amount The number of XLM
+ * @param maxDecimals The maximum fraction digits allowed (default: 2)
  */
-export const formatXLM = (amount: number): string => {
+export const formatXLM = (amount: number, maxDecimals = 2): string => {
   return amount.toLocaleString(undefined, {
     minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
+    maximumFractionDigits: maxDecimals,
   }) + ' XLM';
 };
