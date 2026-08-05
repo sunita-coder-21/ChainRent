@@ -2,6 +2,10 @@ import { getFromStorage, setToStorage, KEYS } from './db';
 import type { Reputation, Review, Lease, Transaction } from '../types';
 
 export const ReputationService = {
+  /**
+   * Retrieves and calculates the user's reputation profile metrics dynamically.
+   * Derived from settled leases count, ratings in submitted reviews, and on-chain payment histories.
+   */
   getReputation(): Reputation {
     const reputation = getFromStorage<Reputation>(KEYS.REPUTATION);
     const leases = getFromStorage<Lease[]>(KEYS.LEASES) || [];
