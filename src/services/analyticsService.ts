@@ -153,11 +153,11 @@ export const AnalyticsService = {
     return JSON.parse(data);
   },
 
-  trackEvent(eventName: string, properties: any = {}): void {
+  trackEvent(eventName: string, properties: Record<string, any> = {}): void {
     const events = this.getEvents();
     const newEvent: AnalyticsEvent = {
       id: `ev_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      eventName,
+      eventName: eventName.trim(),
       properties,
       timestamp: new Date().toISOString()
     };
@@ -165,7 +165,7 @@ export const AnalyticsService = {
     setToStorage(KEYS.ANALYTICS_EVENTS, events);
 
     // Simulation of Vercel Analytics / PostHog in console
-    console.log(`[Monitoring-Integration] Event Tracked: ${eventName}`, properties);
+    console.log(`[Telemetry] Event: ${eventName}`, properties);
   },
 
   getMetrics() {
