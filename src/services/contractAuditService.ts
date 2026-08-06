@@ -15,6 +15,9 @@ export interface ContractAuditLog {
 const AUDIT_LOGS_KEY = 'chainrent_contract_audit_logs';
 
 export const ContractAuditService = {
+  /**
+   * Retrieves the full history of smart contract audit logs stored in localized localStorage.
+   */
   getLogs(): ContractAuditLog[] {
     return getFromStorage<ContractAuditLog[]>(AUDIT_LOGS_KEY) || [];
   },
