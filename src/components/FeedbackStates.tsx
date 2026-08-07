@@ -4,6 +4,9 @@ import React from 'react';
 // 1. SKELETON LOADERS
 // ==========================================
 
+/**
+ * CardSkeleton renders a pulse animation placeholder mimicking a standard statistic dashboard card.
+ */
 export const CardSkeleton: React.FC = () => (
   <div className="bg-surface-container-lowest dark:bg-surface-container border border-outline-variant dark:border-outline rounded-2xl p-6 space-y-4 animate-pulse">
     <div className="h-4 bg-outline-variant/30 rounded w-1/3"></div>
