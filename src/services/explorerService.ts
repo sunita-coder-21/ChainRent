@@ -3,7 +3,8 @@ import { NetworkService } from './networkService';
 export const ExplorerService = {
   getBaseUrl(): string {
     const network = NetworkService.getNetworkName().toLowerCase();
-    return `https://stellar.expert/explorer/${network}`;
+    const networkSegment = network === 'mainnet' || network === 'public' ? 'public' : 'testnet';
+    return `https://stellar.expert/explorer/${networkSegment}`;
   },
 
   getTransactionUrl(hash: string): string {
