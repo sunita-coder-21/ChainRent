@@ -11,6 +11,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   const location = useLocation();
 
   if (!wallet.connected) {
+    if (process.env.NODE_ENV === 'development') {
+      console.warn(`[Route Protection] Access to ${location.pathname} denied. Redirecting to landing page.`);
+    }
     return <Navigate to="/" state={{ from: location.pathname }} replace />;
   }
 
