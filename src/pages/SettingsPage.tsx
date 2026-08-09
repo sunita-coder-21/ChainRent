@@ -41,6 +41,16 @@ export const SettingsPage: React.FC = () => {
     return () => clearTimeout(timer);
   }, []);
 
+  const handleResetDefaults = () => {
+    setProfileName('James D.');
+    setEmail('james.d@stellar.org');
+    setNotificationsEnabled(true);
+    setSecurityMfa(false);
+    setWalletPreferences('Freighter');
+    setAppLanguage('English');
+    showToast('Settings Reset', 'info', 'Reverted account preferences to system defaults.');
+  };
+
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -172,12 +182,19 @@ export const SettingsPage: React.FC = () => {
               </label>
             </div>
 
-            <div className="flex items-center gap-4 pt-4 border-t border-outline-variant dark:border-outline">
+            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-outline-variant dark:border-outline">
               <button
                 type="submit"
                 className="bg-primary text-on-primary font-label-md text-label-md px-8 py-3 rounded-lg hover:opacity-90 active:scale-95 transition-all shadow-sm focus:ring-2 focus:ring-primary outline-none"
               >
                 Save Preferences
+              </button>
+              <button
+                type="button"
+                onClick={handleResetDefaults}
+                className="border border-outline text-on-surface hover:bg-surface-variant/30 font-label-md text-label-md px-6 py-3 rounded-lg active:scale-95 transition-all outline-none"
+              >
+                Reset to Defaults
               </button>
               {saveSuccess && (
                 <span className="text-green-500 font-label-sm text-label-sm flex items-center gap-1" role="status">
