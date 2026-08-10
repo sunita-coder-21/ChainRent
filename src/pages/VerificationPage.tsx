@@ -30,21 +30,21 @@ export const VerificationPage: React.FC = () => {
   }, []);
 
   const handleCopy = (id: string, label: string) => {
-    navigator.clipboard.writeText(id);
+    navigator.clipboard.writeText((id || '').trim());
     setCopiedId(label);
     showToast('Contract ID Copied', 'success', 'Smart contract address copied to clipboard.');
     setTimeout(() => setCopiedId(null), 2000);
   };
 
   const handleCopyTx = (id: string, hash: string) => {
-    navigator.clipboard.writeText(hash);
+    navigator.clipboard.writeText((hash || '').trim());
     setCopiedTxId(id);
     showToast('Tx Hash Copied', 'success', 'Transaction hash copied to clipboard.');
     setTimeout(() => setCopiedTxId(null), 2000);
   };
 
   const handleCopyEvidence = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
+    navigator.clipboard.writeText((text || '').trim());
     showToast('Evidence Copied', 'success', `${label} Markdown table copied to clipboard.`);
   };
 
