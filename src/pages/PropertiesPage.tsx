@@ -54,6 +54,7 @@ export const PropertiesPage: React.FC = () => {
   }, [search, typeFilter, statusFilter, priceMax, sortBy]);
 
   const filteredProperties = properties.filter((prop) => {
+    if (typeof prop.price !== 'number' || isNaN(prop.price)) return false;
     const matchesSearch = 
       prop.title.toLowerCase().includes(search.toLowerCase()) || 
       prop.location.toLowerCase().includes(search.toLowerCase()) ||
