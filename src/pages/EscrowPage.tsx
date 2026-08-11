@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLease } from '../context/LeaseContext';
 import { TableSkeleton, EmptyState } from '../components/FeedbackStates';
 import { useToast } from '../context/ToastContext';
+import { truncateAddress } from '../utils/format';
 
 export const EscrowPage: React.FC = () => {
   const { leases, releaseEscrow } = useLease();
@@ -233,7 +234,9 @@ export const EscrowPage: React.FC = () => {
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs pt-1">
                         <div>
                           <p className="text-on-surface-variant dark:text-on-surface-variant">Escrow Address</p>
-                          <p className="font-mono truncate max-w-[150px] font-bold mt-0.5" title={lease.escrowAddress}>{lease.escrowAddress}</p>
+                          <p className="font-mono font-bold mt-0.5" title={lease.escrowAddress}>
+                            {truncateAddress(lease.escrowAddress, 6)}
+                          </p>
                         </div>
                         <div>
                           <p className="text-on-surface-variant dark:text-on-surface-variant">Security Locked</p>
