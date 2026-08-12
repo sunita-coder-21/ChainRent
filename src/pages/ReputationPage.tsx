@@ -3,13 +3,14 @@ import { ReputationService } from '../services/reputationService';
 import { ReputationSkeleton, EmptyState } from '../components/FeedbackStates';
 import { useToast } from '../context/ToastContext';
 import { useWallet } from '../context/WalletContext';
+import { truncateAddress } from '../utils/format';
 
 export const ReputationPage: React.FC = () => {
   const { wallet } = useWallet();
   const [reputation, setReputation] = useState(() => ReputationService.getReputation());
   const [newRating, setNewRating] = useState(5);
   const [newAuthor, setNewAuthor] = useState(() => {
-    return wallet.address ? `${wallet.address.substring(0, 6)}...${wallet.address.substring(wallet.address.length - 4)}` : 'James D.';
+    return wallet.address ? truncateAddress(wallet.address, 6) : 'James D.';
   });
   const [newRole, setNewRole] = useState<'landlord' | 'tenant'>('tenant');
   const [newComment, setNewComment] = useState('');
@@ -19,7 +20,7 @@ export const ReputationPage: React.FC = () => {
 
   useEffect(() => {
     if (wallet.address) {
-      setNewAuthor(`${wallet.address.substring(0, 6)}...${wallet.address.substring(wallet.address.length - 4)}`);
+      setNewAuthor(truncateAddress(wallet.address, 6));
     } else {
       setNewAuthor('James D.');
     }
