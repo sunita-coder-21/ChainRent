@@ -5,6 +5,7 @@ import { TableSkeleton, EmptyState } from '../components/FeedbackStates';
 import { useToast } from '../context/ToastContext';
 import { ExplorerService } from '../services/explorerService';
 import { CONTRACT_IDS } from '../services/sorobanService';
+import { truncateAddress } from '../utils/format';
 
 export const TransactionsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -214,11 +215,11 @@ export const TransactionsPage: React.FC = () => {
                         <td className="p-4 text-xs font-semibold text-on-surface">
                           {contractInvoked}
                         </td>
-                        <td className="p-4 font-mono text-xs text-on-surface-variant dark:text-on-surface-variant truncate max-w-[120px]" title={contractId}>
-                          {contractId}
+                        <td className="p-4 font-mono text-xs text-on-surface-variant dark:text-on-surface-variant" title={contractId}>
+                          {truncateAddress(contractId, 6)}
                         </td>
-                        <td className="p-4 font-mono text-xs text-on-surface-variant dark:text-on-surface-variant truncate max-w-[120px]" title={tx.hash}>
-                          {tx.hash}
+                        <td className="p-4 font-mono text-xs text-on-surface-variant dark:text-on-surface-variant" title={tx.hash}>
+                          {truncateAddress(tx.hash, 8)}
                         </td>
                         <td className="p-4 text-xs font-semibold text-primary dark:text-primary-fixed">
                           {network}
