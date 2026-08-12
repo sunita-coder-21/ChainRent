@@ -4,6 +4,7 @@ import { useWallet } from '../context/WalletContext';
 import { useTheme } from '../context/ThemeContext';
 import { useNotification } from '../context/NotificationContext';
 import { AnimatePresence, motion } from 'framer-motion';
+import { truncateAddress } from '../utils/format';
 
 export const DashboardLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { wallet, connectWallet, disconnectWallet } = useWallet();
@@ -44,8 +45,7 @@ export const DashboardLayout: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const formatAddress = (addr: string | null) => {
-    if (!addr) return '';
-    return `${addr.substring(0, 4)}...${addr.substring(addr.length - 4)}`;
+    return truncateAddress(addr);
   };
 
   return (
