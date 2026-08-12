@@ -7,6 +7,7 @@ import { useToast } from '../context/ToastContext';
 import { CONTRACT_IDS } from '../services/sorobanService';
 import { useWallet } from '../context/WalletContext';
 import { AnalyticsService } from '../services/analyticsService';
+import { truncateAddress } from '../utils/format';
 
 const getLeaseTxHash = (leaseId: string) => {
   let hashVal = 0;
@@ -310,7 +311,7 @@ export const LeasesPage: React.FC = () => {
                         </td>
                         <td className="p-4">
                           <p className="font-label-sm text-label-sm font-bold text-on-surface dark:text-on-surface">{lease.landlordName}</p>
-                          <p className="text-[10px] text-on-surface-variant dark:text-on-surface-variant font-mono truncate max-w-[80px]">{lease.landlordAddress}</p>
+                          <p className="text-[10px] text-on-surface-variant dark:text-on-surface-variant font-mono">{truncateAddress(lease.landlordAddress, 6)}</p>
                         </td>
                         <td className="p-4 font-label-sm text-label-sm font-bold text-primary dark:text-primary-fixed">
                           {lease.monthlyRent.toLocaleString()} XLM
