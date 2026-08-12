@@ -52,9 +52,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const toggleTheme = () => {
     setTheme((prev) => {
-      const next = prev === 'light' ? 'dark' : 'light';
-      showToast('Theme Updated', 'info', `Switched to ${next} mode`);
-      return next;
+      const nextTheme = prev === 'light' ? 'dark' : 'light';
+      showToast('Theme Changed', 'info', `Switched application to ${nextTheme} theme.`);
+      return nextTheme;
     });
   };
 
