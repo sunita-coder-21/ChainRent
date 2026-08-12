@@ -126,6 +126,10 @@ export const getFromStorage = <T>(key: string): T => {
 };
 
 export const setToStorage = <T>(key: string, value: T): void => {
+  if (value === undefined) {
+    console.warn(`Attempted to store undefined value under key: ${key}. Ignoring operation.`);
+    return;
+  }
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (err) {
