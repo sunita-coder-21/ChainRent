@@ -7,6 +7,7 @@ import { useToast } from '../context/ToastContext';
 import { CardSkeleton } from '../components/FeedbackStates';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AnalyticsService } from '../services/analyticsService';
+import { truncateAddress } from '../utils/format';
 
 export const PropertyDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -85,7 +86,7 @@ export const PropertyDetailsPage: React.FC = () => {
       return;
     }
     if (wallet.address) {
-      setTenantName(`${wallet.address.substring(0, 6)}...${wallet.address.substring(wallet.address.length - 4)}`);
+      setTenantName(truncateAddress(wallet.address, 6));
     } else {
       setTenantName('James D.');
     }
