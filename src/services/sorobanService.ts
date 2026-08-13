@@ -7,6 +7,10 @@ import {
 import { ContractAuditService } from './contractAuditService';
 import type { SorobanResponse } from './contractInterfaces';
 
+/**
+ * Soroban Contract Identifiers representing deployed instances of the secure rental contracts.
+ * These addresses are used by the frontend to initiate smart contract invocations on-chain.
+ */
 export const CONTRACT_IDS = {
   LEASE: 'CCDQLW2CKRUL4OCQDIW7SQ5VOT3IIMFTIZST3KVNAO3J5M6HJDLUTNF3',
   ESCROW: 'CDMLNC5EUTGZDAPOJSKGYGGOVPOSUFMRUXIWUB4C3ERJZIQSMXMDDI6N',
