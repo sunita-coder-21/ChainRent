@@ -71,3 +71,31 @@ graph TD
 2. **Wallet Signing**: The Freighter or xBull wallet extension intercepts the transaction, displays the details to the user, and signs the XDR payload securely.
 3. **Execution & Traceability**: The signed XDR is sent to the `SorobanService` which writes an execution audit record to the local storage audit logs via `ContractAuditService`.
 4. **On-Chain Processing**: The transaction is submitted to the Stellar Testnet RPC. Once validated by the network, the corresponding Soroban smart contract is invoked, updating state (Lease status, Escrow balances, and Reputation scores).
+
+---
+
+## 4. Escrow Deposit Release Flow
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Landlord
+    actor Tenant
+    participant Frontend as ChainRent Frontend
+    participant Escrow as Escrow Smart Contract
+    participant Reputation as Reputation Smart Contract
+
+    Tenant->>Frontend: Request Deposit Refund / Release
+    Landlord->>Frontend: Approve & Sign Release XDR
+    Frontend->>Escrow: Invoke release_deposit(signatures)
+    alt Multi-sig Verification Success
+        Escrow->>Tenant: Transfer XLM Deposit Funds
+        Escrow->>Reputation: Update completed lease score (address)
+        Reputation->>Reputation: Recalculate trust score (+2 points)
+        Escrow-->>Frontend: Return Transaction Success Hash
+        Frontend-->>Tenant: Display Success Modal & Explorer Link
+    else Verification Failed
+        Escrow-->>Frontend: Return XDR Signature Rejection
+        Frontend-->>Landlord: Display Error Notification
+    end
+```
