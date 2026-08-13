@@ -4,6 +4,7 @@ import { useToast } from '../context/ToastContext';
 import { AnalyticsService } from '../services/analyticsService';
 import type { WalletInteraction, UserFeedback, AnalyticsEvent } from '../services/analyticsService';
 import { motion, AnimatePresence } from 'framer-motion';
+import { truncateAddress } from '../utils/format';
 
 export const AnalyticsPage: React.FC = () => {
   const { wallet } = useWallet();
@@ -496,8 +497,8 @@ export const AnalyticsPage: React.FC = () => {
                             <span className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${getTimelineBadgeClass(item.action)}`}>
                               {item.action}
                             </span>
-                            <span className="text-[10px] text-on-surface-variant font-mono truncate max-w-[150px] md:max-w-none" title={item.address}>
-                              Wallet: {item.address}
+                            <span className="text-[10px] text-on-surface-variant font-mono" title={item.address}>
+                              Wallet: {truncateAddress(item.address, 6)}
                             </span>
                           </div>
                           <div className="mt-2 text-xs text-on-surface font-semibold flex items-center gap-1.5 flex-wrap">
@@ -792,8 +793,8 @@ export const AnalyticsPage: React.FC = () => {
                               </span>
                             ))}
                           </div>
-                          <p className="text-[10px] text-on-surface-variant dark:text-on-surface-variant font-mono mt-1.5 truncate max-w-[250px]" title={item.userAddress}>
-                            User: {item.userAddress}
+                          <p className="text-[10px] text-on-surface-variant dark:text-on-surface-variant font-mono mt-1.5" title={item.userAddress}>
+                            User: {truncateAddress(item.userAddress, 6)}
                           </p>
                         </div>
                         <span className="text-[10px] text-on-surface-variant dark:text-on-surface-variant">
