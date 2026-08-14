@@ -24,10 +24,10 @@
 11. [Testing](#-section-11--testing)
 12. [CI/CD](#-section-12--cicd)
 13. [Level 4 Community Validation](#-section-13--level-4-community-validation)
-14. [Product Roadmap](#-section-15--product-roadmap)
-15. [Local Setup](#-section-16--local-setup)
-16. [Stellar Compliance Matrix](#-section-17--stellar-compliance-matrix)
-17. [Quick Links Summary](#-section-18--links)
+14. [Product Roadmap](#-section-14--product-roadmap)
+15. [Local Setup](#-section-15--local-setup)
+16. [Stellar Compliance Matrix](#-section-16--stellar-compliance-matrix)
+17. [Quick Links Summary](#-section-17--links)
 
 ---
 
@@ -321,7 +321,7 @@ gantt
 
 ---
 
-##  Section 15 — Section 16 — Local Setup
+##  Section 15 — Local Setup
 
 Follow these commands to deploy ChainRent locally:
 
@@ -363,7 +363,7 @@ npm run build
 
 ---
 
-##  Section 18 — Links
+##  Section 17 — Links
 
 *   **Live Web App:** [https://chainrent.netlify.app/](https://chainrent.netlify.app/)
 *   **Pitch Demo Video:** [https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view](https://drive.google.com/file/d/1Z9ZvsF9TzfIZqCQStb6zPhQF1XIKs3nN/view)
@@ -374,7 +374,7 @@ npm run build
 
 ---
 
-##  Section 19 — Closing
+##  Section 18 — Closing
 
 **Built on Stellar & Soroban.**
 
