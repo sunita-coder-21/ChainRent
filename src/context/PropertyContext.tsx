@@ -10,6 +10,9 @@ interface PropertyContextType {
 
 const PropertyContext = createContext<PropertyContextType | undefined>(undefined);
 
+/**
+ * PropertyProvider manages the listings database in local state and synchronization with local db storage.
+ */
 export const PropertyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [properties, setProperties] = useState<Property[]>([]);
 
