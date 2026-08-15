@@ -132,7 +132,25 @@ export const mockProperties: Property[] = [
     bathrooms: 1,
     sqft: 700,
     verified: true,
-    amenities: ['Beachside', 'Loft Layout', 'Smart Climate', 'Covered Parking']
+  },
+  {
+    id: 'p8',
+    title: 'Metro Loft Prime',
+    location: 'Metropolitan Square, Tower B',
+    type: 'Apartment',
+    price: 3100,
+    deposit: 6200,
+    status: 'available',
+    description: 'Sleek, minimalist studio with exposed concrete columns, industrial steel trusses, and high ceilings. Features fully integrated smart control systems, ultra-fast fiber, and premium kitchen amenities. Connected directly to the Stellar network billing escrow.',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBUOclOs6W3NwBg4mHL6mMM9uwc9n0Lz854wt6gsyQi1pLPK1wNQTNs1zV6ciPY-uU8QYTHzPa0VHZhH8Wd6elBVDIVb1K_Bzswq83WAHZTyrIBXtykU1EBh69ubchp6OVRWxVw9UWJh1w2LjMzEoUF_LdS9HBd-CI2kvHMQoxyNjNZ0IBZo9MQyEPnVuEP7jo3rhjYKre6awPaN13fubZjTThOgGFgLs1iwsC2XoZ8okzaqovqe3bRwkDa24ptQWnnasAa-WdNEto',
+    ownerAddress: 'GBDN6SFO3JOYSHHPIDXV5JQRVBKG5QEDUHG4M5MRKUTZAOSYTRLV3CZW',
+    ownerName: 'Sarah Connor',
+    ownerRating: 4.8,
+    bedrooms: 1,
+    bathrooms: 1.5,
+    sqft: 950,
+    verified: true,
+    amenities: ['City View', 'Smart Home', '24/7 Security', 'Gym Access', 'Parking Spot']
   }
 ];
 
