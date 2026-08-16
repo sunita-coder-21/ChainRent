@@ -2,16 +2,28 @@ import React, { useState, useEffect } from 'react';
 import { ReputationService } from '../services/reputationService';
 import { ReputationSkeleton, EmptyState } from '../components/FeedbackStates';
 import { useToast } from '../context/ToastContext';
+import { useWallet } from '../context/WalletContext';
 
 export const ReputationPage: React.FC = () => {
+  const { wallet } = useWallet();
   const [reputation, setReputation] = useState(() => ReputationService.getReputation());
   const [newRating, setNewRating] = useState(5);
-  const [newAuthor, setNewAuthor] = useState('James D.');
+  const [newAuthor, setNewAuthor] = useState(() => {
+    return wallet.address ? `${wallet.address.substring(0, 6)}...${wallet.address.substring(wallet.address.length - 4)}` : 'James D.';
+  });
   const [newRole, setNewRole] = useState<'landlord' | 'tenant'>('tenant');
   const [newComment, setNewComment] = useState('');
   
   const [isLoading, setIsLoading] = useState(true);
   const { showToast } = useToast();
+
+  useEffect(() => {
+    if (wallet.address) {
+      setNewAuthor(`${wallet.address.substring(0, 6)}...${wallet.address.substring(wallet.address.length - 4)}`);
+    } else {
+      setNewAuthor('James D.');
+    }
+  }, [wallet.address]);
 
   // Search & Filter State
   const [search, setSearch] = useState('');
@@ -37,6 +49,10 @@ export const ReputationPage: React.FC = () => {
 
   const handleLeaveReview = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!wallet.connected || !wallet.address) {
+      showToast('Authentication Required', 'error', 'You must connect your Stellar wallet to leave a review.');
+      return;
+    }
     if (!newComment.trim()) return;
 
     if (!newAuthor.trim() || newAuthor.length < 2) {
@@ -361,9 +377,10 @@ export const ReputationPage: React.FC = () => {
                   id="review-author"
                   type="text"
                   required
+                  readOnly={wallet.connected}
                   value={newAuthor}
                   onChange={(e) => setNewAuthor(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-surface dark:bg-surface-container border border-outline-variant dark:border-outline rounded-lg outline-none focus:border-primary text-body-md text-on-surface"
+                  className={`w-full px-4 py-2.5 bg-surface dark:bg-surface-container border border-outline-variant dark:border-outline rounded-lg outline-none focus:border-primary text-body-md text-on-surface ${wallet.connected ? 'bg-surface-container-high dark:bg-surface-container-high text-on-surface-variant' : ''}`}
                 />
               </div>
 
