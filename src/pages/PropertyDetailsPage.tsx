@@ -262,14 +262,20 @@ export const PropertyDetailsPage: React.FC = () => {
                   </div>
                 </div>
 
-                {wallet.connected ? (
-                  <button
-                    onClick={handleOpenWizard}
-                    className="w-full bg-primary text-on-primary font-label-md text-label-md py-3.5 rounded-lg hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2 focus:ring-2 focus:ring-primary outline-none"
-                  >
-                    <span className="material-symbols-outlined" aria-hidden="true">gavel</span>
-                    Create & Sign Lease
-                  </button>
+                 {wallet.connected ? (
+                  property.ownerAddress === wallet.address ? (
+                    <div className="bg-surface dark:bg-surface-container-high p-4 rounded-xl border border-outline-variant text-center text-xs text-on-surface-variant font-medium">
+                      You listed this property. Landlords are not permitted to lease their own properties.
+                    </div>
+                  ) : (
+                    <button
+                      onClick={handleOpenWizard}
+                      className="w-full bg-primary text-on-primary font-label-md text-label-md py-3.5 rounded-lg hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2 focus:ring-2 focus:ring-primary outline-none"
+                    >
+                      <span className="material-symbols-outlined" aria-hidden="true">gavel</span>
+                      Create & Sign Lease
+                    </button>
+                  )
                 ) : (
                   <button
                     onClick={() => connectWallet('Freighter')}
