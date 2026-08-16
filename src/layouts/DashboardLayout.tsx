@@ -32,7 +32,7 @@ export const DashboardLayout: React.FC<{ children: React.ReactNode }> = ({ child
 
   const unreadNotifs = notifications.filter(n => !n.read).length;
 
-  const handleWalletSelect = (provider: 'Freighter' | 'xBull' | 'Albedo') => {
+  const handleWalletSelect = (provider: 'Freighter' | 'xBull' | 'Albedo' | 'Mock') => {
     connectWallet(provider);
     setIsWalletModalOpen(false);
   };
@@ -451,8 +451,7 @@ export const DashboardLayout: React.FC<{ children: React.ReactNode }> = ({ child
                   </div>
                   <span className="material-symbols-outlined text-outline-variant group-hover:text-primary dark:group-hover:text-primary-fixed">chevron_right</span>
                 </button>
-
-                <button
+                 <button
                   onClick={() => handleWalletSelect('Albedo')}
                   className="w-full flex items-center justify-between p-4 bg-surface dark:bg-surface-container border border-outline-variant dark:border-outline hover:border-primary dark:hover:border-primary-fixed hover:bg-primary/5 rounded-xl transition-all group"
                 >
@@ -463,6 +462,22 @@ export const DashboardLayout: React.FC<{ children: React.ReactNode }> = ({ child
                     <div>
                       <p className="font-label-md text-label-md text-on-surface dark:text-on-surface font-bold">Albedo</p>
                       <p className="text-body-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant">Browser-based signing</p>
+                    </div>
+                  </div>
+                  <span className="material-symbols-outlined text-outline-variant group-hover:text-primary dark:group-hover:text-primary-fixed">chevron_right</span>
+                </button>
+
+                <button
+                  onClick={() => handleWalletSelect('Mock')}
+                  className="w-full flex items-center justify-between p-4 bg-surface dark:bg-surface-container border border-outline-variant dark:border-outline hover:border-primary dark:hover:border-primary-fixed hover:bg-primary/5 rounded-xl transition-all group"
+                >
+                  <div className="flex items-center gap-4 text-left">
+                    <div className="w-12 h-12 rounded-lg bg-surface-container-high dark:bg-surface-container-highest flex items-center justify-center text-primary dark:text-primary-fixed group-hover:scale-110 transition-transform">
+                      <span className="material-symbols-outlined text-3xl">construction</span>
+                    </div>
+                    <div>
+                      <p className="font-label-md text-label-md text-on-surface dark:text-on-surface font-bold">Mock Wallet</p>
+                      <p className="text-body-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant">Developer / Reviewer Mode</p>
                     </div>
                   </div>
                   <span className="material-symbols-outlined text-outline-variant group-hover:text-primary dark:group-hover:text-primary-fixed">chevron_right</span>

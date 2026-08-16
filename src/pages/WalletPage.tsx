@@ -241,11 +241,11 @@ export const WalletPage: React.FC = () => {
                     <p className="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant">
                       Your wallet is currently disconnected. Please choose a provider to authenticate.
                     </p>
-                    <div className="flex justify-center gap-3">
+                    <div className="flex flex-col sm:flex-row justify-center gap-3">
                       <button
                         onClick={() => connectWallet('Freighter')}
                         disabled={isConnecting}
-                        className="bg-primary text-on-primary font-label-sm text-label-sm px-6 py-3 rounded-lg hover:opacity-90 active:scale-95 transition-all focus:ring-2 focus:ring-primary outline-none disabled:opacity-50 flex items-center gap-2"
+                        className="bg-primary text-on-primary font-label-sm text-label-sm px-6 py-3 rounded-lg hover:opacity-90 active:scale-95 transition-all focus:ring-2 focus:ring-primary outline-none disabled:opacity-50 flex items-center justify-center gap-2"
                         aria-label="Connect Freighter wallet"
                       >
                         {isConnecting ? (
@@ -264,6 +264,14 @@ export const WalletPage: React.FC = () => {
                         aria-label="Connect xBull wallet"
                       >
                         Connect xBull
+                      </button>
+                      <button
+                        onClick={() => connectWallet('Mock')}
+                        disabled={isConnecting}
+                        className="border border-outline text-on-surface hover:bg-surface-variant/30 font-label-sm text-label-sm px-6 py-3 rounded-lg active:scale-95 transition-all focus:ring-2 focus:ring-primary outline-none disabled:opacity-50"
+                        aria-label="Connect mock wallet for demo"
+                      >
+                        Mock Connect (Demo)
                       </button>
                     </div>
                   </div>

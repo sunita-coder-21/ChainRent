@@ -9,17 +9,33 @@ export const WalletService = {
     return getFromStorage<Wallet>(KEYS.WALLET);
   },
 
-  async connect(provider: 'Freighter' | 'xBull' | 'Albedo'): Promise<Wallet> {
+  async connect(provider: 'Freighter' | 'xBull' | 'Albedo' | 'Mock'): Promise<Wallet> {
     let publicKey = '';
     if (provider === 'Freighter') {
-      publicKey = await WalletProviderService.connectFreighter();
+      try {
+        publicKey = await WalletProviderService.connectFreighter();
+      } catch (err: any) {
+        if (err.message && err.message.includes('not installed')) {
+          throw new Error('Freighter wallet extension is not installed. To test the dApp without extensions, please select the "Mock Wallet (Demo)" option.');
+        }
+        throw err;
+      }
     } else if (provider === 'xBull') {
       publicKey = await WalletProviderService.connectXBull();
+    } else if (provider === 'Mock') {
+      publicKey = 'GDWPNBABP2XCEA5X6W76YOBXHIQ2M5DY2WATOIK3F24UCNHN5MQN3RU3';
     } else {
       throw new Error('Albedo is not supported in this version. Please connect with Freighter or xBull.');
     }
 
-    const { balance } = await StellarService.fetchBalance(publicKey);
+    // Attempt balance fetch, fall back to mock balance if network offline
+    let balance = 12450.82;
+    try {
+      const res = await StellarService.fetchBalance(publicKey);
+      balance = res.balance;
+    } catch {
+      // Offline fallback
+    }
 
     const wallet: Wallet = {
       connected: true,

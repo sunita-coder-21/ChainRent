@@ -71,7 +71,7 @@ export interface Wallet {
   balance: number;
   network: 'Mainnet' | 'Testnet' | null;
   connected: boolean;
-  provider: 'Freighter' | 'xBull' | 'Albedo' | null;
+  provider: 'Freighter' | 'xBull' | 'Albedo' | 'Mock' | null;
 }
 
 export interface DisputeHistoryItem {

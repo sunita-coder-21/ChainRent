@@ -7,7 +7,7 @@ import { AnalyticsService } from '../services/analyticsService';
 interface WalletContextType {
   wallet: Wallet;
   isConnecting: boolean;
-  connectWallet: (provider: 'Freighter' | 'xBull' | 'Albedo') => Promise<void>;
+  connectWallet: (provider: 'Freighter' | 'xBull' | 'Albedo' | 'Mock') => Promise<void>;
   disconnectWallet: () => void;
   refreshWallet: () => Promise<void>;
 }
@@ -19,7 +19,7 @@ export const WalletProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [isConnecting, setIsConnecting] = useState(false);
   const { showToast } = useToast();
 
-  const connectWallet = async (provider: 'Freighter' | 'xBull' | 'Albedo') => {
+  const connectWallet = async (provider: 'Freighter' | 'xBull' | 'Albedo' | 'Mock') => {
     setIsConnecting(true);
     try {
       showToast('Connecting Wallet', 'info', `Authenticating with ${provider}...`);
