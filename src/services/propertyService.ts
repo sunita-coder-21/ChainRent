@@ -11,13 +11,13 @@ export const PropertyService = {
     return properties.find(p => p.id === id);
   },
 
-  addProperty(property: Omit<Property, 'id' | 'ownerAddress' | 'ownerName' | 'ownerRating' | 'verified'>): Property {
+  addProperty(property: Omit<Property, 'id' | 'ownerAddress' | 'ownerName' | 'ownerRating' | 'verified'>, ownerAddress: string, ownerName: string): Property {
     const properties = this.getProperties();
     const newProperty: Property = {
       ...property,
       id: `p_${Date.now()}`,
-      ownerAddress: 'GDWPNBABP2XCEA5X6W76YOBXHIQ2M5DY2WATOIK3F24UCNHN5MQN3RU3',
-      ownerName: 'James D.',
+      ownerAddress: ownerAddress || 'GDWPNBABP2XCEA5X6W76YOBXHIQ2M5DY2WATOIK3F24UCNHN5MQN3RU3',
+      ownerName: ownerName || 'GDWP...3RU3',
       ownerRating: 5.0,
       verified: true
     };

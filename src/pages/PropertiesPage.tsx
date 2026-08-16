@@ -100,6 +100,10 @@ export const PropertiesPage: React.FC = () => {
     e.preventDefault();
 
     // Validation
+    if (!wallet.connected || !wallet.address) {
+      showToast('Authentication Required', 'error', 'You must connect your Stellar wallet to list a property.');
+      return;
+    }
     if (!newTitle.trim() || newTitle.length < 3) {
       showToast('Validation Error', 'error', 'Property title must be at least 3 characters long.');
       return;
@@ -126,6 +130,7 @@ export const PropertiesPage: React.FC = () => {
     }
 
     try {
+      const ownerName = `${wallet.address.substring(0, 6)}...${wallet.address.substring(wallet.address.length - 4)}`;
       const createdProp = addProperty({
         title: newTitle.trim(),
         location: newLocation.trim(),
@@ -139,7 +144,7 @@ export const PropertiesPage: React.FC = () => {
         bathrooms: newBathrooms,
         sqft: newSqft,
         amenities: ['Verified Lock', 'On-Chain Agreement', 'High-Speed Wifi']
-      });
+      }, wallet.address, ownerName);
 
       showToast(
         'Property Listed', 
@@ -149,7 +154,7 @@ export const PropertiesPage: React.FC = () => {
       
       const mockTxHash = `c58a69e38e68407481ba82de292b23412574d6d67b2ff92e105e4c688ea5${createdProp.id.replace('p_', '')}`.substring(0, 64);
       AnalyticsService.trackWalletInteraction(
-        wallet.address || 'GDWPNBABP2XCEA5X6W76YOBXHIQ2M5DY2WATOIK3F24UCNHN5MQN3RU3',
+        wallet.address,
         'Create Property',
         mockTxHash
       );

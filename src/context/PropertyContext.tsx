@@ -4,7 +4,7 @@ import { PropertyService } from '../services/propertyService';
 
 interface PropertyContextType {
   properties: Property[];
-  addProperty: (property: Omit<Property, 'id' | 'ownerAddress' | 'ownerName' | 'ownerRating' | 'verified'>) => Property;
+  addProperty: (property: Omit<Property, 'id' | 'ownerAddress' | 'ownerName' | 'ownerRating' | 'verified'>, ownerAddress: string, ownerName: string) => Property;
   refreshProperties: () => void;
 }
 
@@ -17,8 +17,8 @@ export const PropertyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setProperties(PropertyService.getProperties());
   };
 
-  const addProperty = (propertyData: Omit<Property, 'id' | 'ownerAddress' | 'ownerName' | 'ownerRating' | 'verified'>) => {
-    const newProp = PropertyService.addProperty(propertyData);
+  const addProperty = (propertyData: Omit<Property, 'id' | 'ownerAddress' | 'ownerName' | 'ownerRating' | 'verified'>, ownerAddress: string, ownerName: string) => {
+    const newProp = PropertyService.addProperty(propertyData, ownerAddress, ownerName);
     refreshProperties();
     return newProp;
   };
