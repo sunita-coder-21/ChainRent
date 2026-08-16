@@ -7,8 +7,8 @@ import { useProperty } from './PropertyContext';
 interface LeaseContextType {
   leases: Lease[];
   createLease: (propertyId: string, tenantName: string, tenantAddress: string, periodMonths: number) => Promise<Lease>;
-  payRent: (leaseId: string) => Promise<void>;
-  releaseEscrow: (leaseId: string) => Promise<void>;
+  payRent: (leaseId: string) => Promise<string>;
+  releaseEscrow: (leaseId: string) => Promise<string>;
   refreshLeases: () => void;
 }
 
@@ -34,16 +34,18 @@ export const LeaseProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const payRent = async (leaseId: string) => {
     if (!wallet.provider) throw new Error('No wallet connected');
-    await LeaseService.payRent(leaseId, wallet.provider);
+    const hash = await LeaseService.payRent(leaseId, wallet.provider);
     refreshLeases();
     await refreshWallet();
+    return hash;
   };
 
   const releaseEscrow = async (leaseId: string) => {
-    await LeaseService.releaseEscrow(leaseId);
+    const hash = await LeaseService.releaseEscrow(leaseId);
     refreshLeases();
     await refreshWallet();
     refreshProperties();
+    return hash;
   };
 
   useEffect(() => {

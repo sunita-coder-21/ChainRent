@@ -163,7 +163,7 @@ export const LeaseService = {
     return newLease;
   },
 
-  async payRent(leaseId: string, provider: 'Freighter' | 'xBull' | 'Albedo'): Promise<void> {
+  async payRent(leaseId: string, provider: 'Freighter' | 'xBull' | 'Albedo'): Promise<string> {
     const leases = this.getLeases();
     const leaseIndex = leases.findIndex(l => l.id === leaseId);
     if (leaseIndex === -1) throw new Error('Lease not found');
@@ -226,9 +226,10 @@ export const LeaseService = {
       type: 'success'
     });
     setToStorage(KEYS.NOTIFICATIONS, notifications);
+    return hash;
   },
 
-  async releaseEscrow(leaseId: string): Promise<void> {
+  async releaseEscrow(leaseId: string): Promise<string> {
     const leases = this.getLeases();
     const leaseIndex = leases.findIndex(l => l.id === leaseId);
     if (leaseIndex === -1) throw new Error('Lease not found');
@@ -304,5 +305,6 @@ export const LeaseService = {
       type: 'success'
     });
     setToStorage(KEYS.NOTIFICATIONS, notifications);
+    return hash;
   }
 };

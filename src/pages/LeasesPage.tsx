@@ -26,6 +26,8 @@ export const LeasesPage: React.FC = () => {
 
   const [isLoading, setIsLoading] = useState(true);
   const [selectedLease, setSelectedLease] = useState<Lease | null>(null);
+  const [submittingLeaseId, setSubmittingLeaseId] = useState<string | null>(null);
+  const [submittingAction, setSubmittingAction] = useState<'pay' | 'release' | null>(null);
 
   // Search & Filter & Sort State
   const [search, setSearch] = useState('');
@@ -63,19 +65,21 @@ export const LeasesPage: React.FC = () => {
   }, [search, statusFilter, sortBy]);
 
   const handlePayRent = async (id: string, propTitle: string) => {
+    if (submittingLeaseId) return;
+    setSubmittingLeaseId(id);
+    setSubmittingAction('pay');
     try {
       showToast('Processing Payment', 'info', 'Please sign the rent payment transaction in your wallet...');
-      await payRent(id);
+      const hash = await payRent(id);
       showToast(
         'Rent Paid', 
         'success', 
         `Rent payment settled successfully for "${propTitle}".`
       );
-      const mockTxHash = `d58a69e38e68407481ba82de292b23412574d6d67b2ff92e105e4c688ea5${id.replace('l_', '')}`.substring(0, 64);
       AnalyticsService.trackWalletInteraction(
         wallet.address || 'GDWPNBABP2XCEA5X6W76YOBXHIQ2M5DY2WATOIK3F24UCNHN5MQN3RU3',
         'Pay Rent',
-        mockTxHash
+        hash
       );
     } catch (err: any) {
       console.error(err);
@@ -84,23 +88,31 @@ export const LeasesPage: React.FC = () => {
         'error', 
         err.message || 'Stellar network error during rent settlement.'
       );
+    } finally {
+      setSubmittingLeaseId(null);
+      setSubmittingAction(null);
     }
   };
 
   const handleReleaseEscrow = async (id: string, propTitle: string) => {
+    if (submittingLeaseId) return;
+    const confirmRelease = window.confirm(`Are you absolutely sure you want to release the escrow deposit for "${propTitle}"? This will return the deposit to the tenant and close the lease contract on-chain.`);
+    if (!confirmRelease) return;
+
+    setSubmittingLeaseId(id);
+    setSubmittingAction('release');
     try {
       showToast('Processing Release', 'info', 'Submitting deposit release to the Stellar ledger...');
-      await releaseEscrow(id);
+      const hash = await releaseEscrow(id);
       showToast(
         'Deposit Released', 
         'success', 
         `Deposit escrow released for "${propTitle}".`
       );
-      const mockTxHash = `e58a69e38e68407481ba82de292b23412574d6d67b2ff92e105e4c688ea5${id.replace('l_', '')}`.substring(0, 64);
       AnalyticsService.trackWalletInteraction(
         wallet.address || 'GDWPNBABP2XCEA5X6W76YOBXHIQ2M5DY2WATOIK3F24UCNHN5MQN3RU3',
         'Release Escrow',
-        mockTxHash
+        hash
       );
     } catch (err: any) {
       console.error(err);
@@ -109,6 +121,9 @@ export const LeasesPage: React.FC = () => {
         'error', 
         err.message || 'Unable to process escrow release. Try again later.'
       );
+    } finally {
+      setSubmittingLeaseId(null);
+      setSubmittingAction(null);
     }
   };
 
@@ -313,18 +328,20 @@ export const LeasesPage: React.FC = () => {
                             {lease.status !== 'settled' ? (
                               <>
                                 <button
+                                  disabled={submittingLeaseId !== null}
                                   onClick={() => handlePayRent(lease.id, lease.propertyTitle)}
-                                  className="bg-primary text-on-primary font-label-sm text-label-sm px-3 py-1.5 rounded hover:opacity-90 active:scale-95 transition-all outline-none focus:ring-2 focus:ring-primary"
+                                  className="bg-primary text-on-primary font-label-sm text-label-sm px-3 py-1.5 rounded hover:opacity-90 active:scale-95 transition-all outline-none focus:ring-2 focus:ring-primary disabled:opacity-50 disabled:pointer-events-none"
                                   aria-label={`Pay rent for ${lease.propertyTitle}`}
                                 >
-                                  Pay Rent
+                                  {submittingLeaseId === lease.id && submittingAction === 'pay' ? 'Paying...' : 'Pay Rent'}
                                 </button>
                                 <button
+                                  disabled={submittingLeaseId !== null}
                                   onClick={() => handleReleaseEscrow(lease.id, lease.propertyTitle)}
-                                  className="border border-outline text-on-surface hover:bg-surface-variant/30 font-label-sm text-label-sm px-3 py-1.5 rounded active:scale-95 transition-all outline-none focus:ring-2 focus:ring-primary"
+                                  className="border border-outline text-on-surface hover:bg-surface-variant/30 font-label-sm text-label-sm px-3 py-1.5 rounded active:scale-95 transition-all outline-none focus:ring-2 focus:ring-primary disabled:opacity-50 disabled:pointer-events-none"
                                   aria-label={`Release escrow deposit for ${lease.propertyTitle}`}
                                 >
-                                  Release
+                                  {submittingLeaseId === lease.id && submittingAction === 'release' ? 'Releasing...' : 'Release'}
                                 </button>
                               </>
                             ) : (
