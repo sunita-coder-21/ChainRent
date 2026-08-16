@@ -84,6 +84,11 @@ export const PropertyDetailsPage: React.FC = () => {
       showToast('Authentication Required', 'warning', 'Please connect your Stellar wallet first.');
       return;
     }
+    if (wallet.address) {
+      setTenantName(`${wallet.address.substring(0, 6)}...${wallet.address.substring(wallet.address.length - 4)}`);
+    } else {
+      setTenantName('James D.');
+    }
     setWizardStep(1);
     setIsWizardOpen(true);
   };
@@ -603,7 +608,20 @@ export const PropertyDetailsPage: React.FC = () => {
                         <p className="mt-0.5 text-on-surface dark:text-on-surface truncate" title={generatedEscrowAddress}>{generatedEscrowAddress}</p>
                       </div>
                       <div>
-                        <p className="text-[10px] uppercase font-bold font-sans text-on-surface-variant dark:text-on-surface-variant">Stellar Transaction Hash</p>
+                        <div className="flex justify-between items-center">
+                          <p className="text-[10px] uppercase font-bold font-sans text-on-surface-variant dark:text-on-surface-variant">Stellar Transaction Hash</p>
+                          {generatedTxHash && generatedTxHash !== 'PENDING' && (
+                            <a
+                              href={`https://stellar.expert/explorer/testnet/tx/${generatedTxHash}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[10px] text-primary dark:text-primary-fixed hover:underline flex items-center gap-0.5"
+                            >
+                              View on Explorer
+                              <span className="material-symbols-outlined text-[10px]">open_in_new</span>
+                            </a>
+                          )}
+                        </div>
                         <p className="mt-0.5 text-on-surface dark:text-on-surface truncate" title={generatedTxHash}>{generatedTxHash}</p>
                       </div>
                     </div>
