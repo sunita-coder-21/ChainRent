@@ -6,6 +6,7 @@ import { AnalyticsService } from '../services/analyticsService';
 
 interface WalletContextType {
   wallet: Wallet;
+  isConnecting: boolean;
   connectWallet: (provider: 'Freighter' | 'xBull' | 'Albedo') => Promise<void>;
   disconnectWallet: () => void;
   refreshWallet: () => Promise<void>;
@@ -15,9 +16,11 @@ const WalletContext = createContext<WalletContextType | undefined>(undefined);
 
 export const WalletProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [wallet, setWallet] = useState<Wallet>(() => WalletService.getWallet());
+  const [isConnecting, setIsConnecting] = useState(false);
   const { showToast } = useToast();
 
   const connectWallet = async (provider: 'Freighter' | 'xBull' | 'Albedo') => {
+    setIsConnecting(true);
     try {
       showToast('Connecting Wallet', 'info', `Authenticating with ${provider}...`);
       const updated = await WalletService.connect(provider);
@@ -37,6 +40,8 @@ export const WalletProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         'error', 
         err.message || `Failed to connect with ${provider}.`
       );
+    } finally {
+      setIsConnecting(false);
     }
   };
 
@@ -79,7 +84,7 @@ export const WalletProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, []);
 
   return (
-    <WalletContext.Provider value={{ wallet, connectWallet, disconnectWallet, refreshWallet }}>
+    <WalletContext.Provider value={{ wallet, isConnecting, connectWallet, disconnectWallet, refreshWallet }}>
       {children}
     </WalletContext.Provider>
   );

@@ -9,7 +9,7 @@ import type { Transaction } from '../types';
 import { AnalyticsService } from '../services/analyticsService';
 
 export const WalletPage: React.FC = () => {
-  const { wallet, connectWallet, disconnectWallet, refreshWallet } = useWallet();
+  const { wallet, isConnecting, connectWallet, disconnectWallet, refreshWallet } = useWallet();
   const [copied, setCopied] = useState(false);
   const [faucetLoading, setFaucetLoading] = useState(false);
   const [copiedTxId, setCopiedTxId] = useState<string | null>(null);
@@ -244,14 +244,23 @@ export const WalletPage: React.FC = () => {
                     <div className="flex justify-center gap-3">
                       <button
                         onClick={() => connectWallet('Freighter')}
-                        className="bg-primary text-on-primary font-label-sm text-label-sm px-6 py-3 rounded-lg hover:opacity-90 active:scale-95 transition-all focus:ring-2 focus:ring-primary outline-none"
+                        disabled={isConnecting}
+                        className="bg-primary text-on-primary font-label-sm text-label-sm px-6 py-3 rounded-lg hover:opacity-90 active:scale-95 transition-all focus:ring-2 focus:ring-primary outline-none disabled:opacity-50 flex items-center gap-2"
                         aria-label="Connect Freighter wallet"
                       >
-                        Connect Freighter
+                        {isConnecting ? (
+                          <>
+                            <span className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full" aria-hidden="true"></span>
+                            Connecting...
+                          </>
+                        ) : (
+                          'Connect Freighter'
+                        )}
                       </button>
                       <button
                         onClick={() => connectWallet('xBull')}
-                        className="bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary font-label-sm text-label-sm px-6 py-3 rounded-lg hover:opacity-90 active:scale-95 transition-all focus:ring-2 focus:ring-secondary outline-none"
+                        disabled={isConnecting}
+                        className="bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary font-label-sm text-label-sm px-6 py-3 rounded-lg hover:opacity-90 active:scale-95 transition-all focus:ring-2 focus:ring-secondary outline-none disabled:opacity-50"
                         aria-label="Connect xBull wallet"
                       >
                         Connect xBull

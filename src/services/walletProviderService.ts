@@ -1,4 +1,4 @@
-import { isConnected, requestAccess, signTransaction } from '@stellar/freighter-api';
+import { isConnected, requestAccess, signTransaction, getNetwork } from '@stellar/freighter-api';
 import { xBullWalletConnect } from '@creit.tech/xbull-wallet-connect';
 import { NetworkService } from './networkService';
 
@@ -22,10 +22,41 @@ export const WalletProviderService = {
       throw new Error('Freighter wallet extension is not installed.');
     }
 
-    const res = await requestAccess();
+    let res;
+    try {
+      res = await requestAccess();
+    } catch (e: any) {
+      throw new Error(e.message || 'Freighter is locked or unavailable. Please unlock your wallet.');
+    }
+
     if (res.error) {
+      if (res.error.includes('User denied') || res.error.includes('denied') || res.error.includes('reject')) {
+        throw new Error('Access request was rejected by the user.');
+      }
       throw new Error(res.error || 'Access to Freighter wallet was denied.');
     }
+
+    if (!res.address) {
+      throw new Error('Freighter is locked or no account is active. Please unlock your wallet.');
+    }
+
+    // Verify network
+    try {
+      const net = await getNetwork();
+      if (net && !net.error && net.network) {
+        const expected = NetworkService.getNetworkName().toUpperCase(); // e.g. "TESTNET"
+        const current = net.network.toUpperCase();
+        if (current !== expected) {
+          throw new Error(`Network mismatch: Freighter is set to ${current}, but ChainRent requires ${expected}. Please change the network in your Freighter extension.`);
+        }
+      }
+    } catch (netErr: any) {
+      if (netErr.message && netErr.message.includes('Network mismatch')) {
+        throw netErr;
+      }
+      console.warn('Failed to verify Freighter network:', netErr);
+    }
+
     return res.address;
   },
 
